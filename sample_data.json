@@ -1,0 +1,98 @@
+{
+  "users": [
+    { 
+      "id": "u_alice", 
+      "username": "Alice (CISO)", 
+      "roles": ["r_admin"] 
+    },
+    { 
+      "id": "u_bob", 
+      "username": "Bob (DevOps)", 
+      "roles": ["r_devops"] 
+    },
+    { 
+      "id": "u_charlie", 
+      "username": "Charlie (Intern)", 
+      "roles": ["r_intern"] 
+    },
+    { 
+      "id": "u_dave", 
+      "username": "Dave (Auditor)", 
+      "roles": ["r_audit"] 
+    },
+    { 
+      "id": "u_eve", 
+      "username": "Eve (Attacker)", 
+      "roles": ["r_contractor"] 
+    }
+  ],
+  "roles": [
+    { 
+      "id": "r_admin", 
+      "name": "AdminRole", 
+      "permissions": ["p_full_access"], 
+      "inherits": [] 
+    },
+    { 
+      "id": "r_devops", 
+      "name": "DevOpsRole", 
+      "permissions": ["p_s3_write", "p_ec2_start", "iam:PassRole"], 
+      "inherits": [] 
+    },
+    { 
+      "id": "r_intern", 
+      "name": "InternRole", 
+      "permissions": ["p_s3_read"], 
+      "inherits": ["r_devops"] 
+    },
+    { 
+      "id": "r_audit", 
+      "name": "AuditRole", 
+      "permissions": ["p_read_logs"], 
+      "inherits": [] 
+    },
+    { 
+      "id": "r_contractor", 
+      "name": "ContractorRole", 
+      "permissions": ["iam:CreateUser"], 
+      "inherits": [] 
+    }
+  ],
+  "permissions": [
+    { 
+      "id": "p_full_access", 
+      "name": "AdministratorAccess", 
+      "type": "admin" 
+    },
+    { 
+      "id": "p_s3_read", 
+      "name": "s3:GetObject", 
+      "type": "read" 
+    },
+    { 
+      "id": "p_s3_write", 
+      "name": "s3:PutObject", 
+      "type": "write" 
+    },
+    { 
+      "id": "p_ec2_start", 
+      "name": "ec2:StartInstances", 
+      "type": "write" 
+    },
+    { 
+      "id": "p_read_logs", 
+      "name": "cloudwatch:GetLogEvents", 
+      "type": "read" 
+    },
+    { 
+      "id": "iam:PassRole", 
+      "name": "iam:PassRole (Toxic)", 
+      "type": "write" 
+    },
+    { 
+      "id": "iam:CreateUser", 
+      "name": "iam:CreateUser (Toxic)", 
+      "type": "write" 
+    }
+  ]
+}
